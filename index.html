@@ -48,13 +48,25 @@ h1{margin:6px 0 0;font:600 2.3rem/1.15 var(--serif);letter-spacing:.01em}
 .n .s{font-size:.92rem;opacity:.9;margin-top:2px}
 .n .pl{font:italic .8rem/1.35 var(--serif);opacity:.75;overflow-wrap:anywhere}
 .root{max-width:360px;margin:0 auto}
-.det{max-width:780px;margin:0 auto;padding:18px 24px 16px;border-radius:20px;background:var(--panel);backdrop-filter:blur(8px);border:1px solid hsl(var(--h) 34% 58% / .5);border-left:5px solid hsl(var(--h) 52% 58%);box-shadow:var(--shadow)}
+.det{scroll-margin-top:60px;max-width:780px;margin:0 auto;padding:18px 24px 16px;border-radius:20px;background:var(--panel);backdrop-filter:blur(8px);border:1px solid hsl(var(--h) 34% 58% / .5);border-left:5px solid hsl(var(--h) 52% 58%);box-shadow:var(--shadow)}
 .det p{margin:8px 0;font-size:1.05rem;line-height:1.75}
 .det p[lang="si"]{font-size:1.12rem;color:var(--fg)}
 .det .ps{font-size:.92rem;color:var(--mute);overflow-wrap:anywhere}
 .det .ps+p{margin-top:10px}
 .det .r,.det .hint{display:inline-block;margin:6px 8px 0 0;padding:3px 10px;border-radius:999px;font-size:.76rem;color:var(--mute);background:hsl(var(--h) 30% 55% / .14)}
 .foot{margin:46px auto 0;text-align:center;color:var(--mute);font:italic .95rem var(--serif)}
+.dana{max-width:46ch;margin:18px auto 0;padding:0 18px;text-align:center;color:var(--mute);font-size:.9rem;line-height:1.7}
+.dana summary{cursor:pointer;list-style:none;font:italic .95rem var(--serif);opacity:.85}
+.dana summary::-webkit-details-marker{display:none}
+.dana summary:focus-visible{outline:3px solid #d9a441;outline-offset:3px;border-radius:8px}
+.dana[open] summary{margin-bottom:8px}
+.dana p{margin:6px 0}
+.dana a{color:var(--fg);text-decoration-color:var(--line);text-underline-offset:3px}
+.more{margin:14px 0 4px;padding:12px 14px;border-radius:14px;background:hsl(var(--h) 30% 55% / .10);border:1px dashed hsl(var(--h) 34% 58% / .5)}
+.more h3{margin:0 0 4px;font:italic .95rem var(--serif);color:var(--mute);font-weight:400}
+.more p{font-size:.98rem;line-height:1.7}
+.more .pi{font-style:italic;color:var(--mute);font-size:.95rem}
+.more .r{margin-top:2px}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
 .in{animation:rise .5s ease both}
@@ -74,6 +86,12 @@ h1{margin:6px 0 0;font:600 2.3rem/1.15 var(--serif);letter-spacing:.01em}
 <nav class="crumb" id="crumb" aria-label="Path"></nav>
 <main class="map" id="app"></main>
 <p class="foot">Slowly, one step at a time.</p>
+<details class="dana">
+<summary>Dāna · the gift that needs no return</summary>
+<p>The Buddha taught giving as the first step of the path, a way of loosening the grip of self. If this page has been of use, you may offer a small gift, or a kind act, to a temple, a monk, a school or anyone in need, in whatever way feels right to you.</p>
+<p lang="si">දානය නිවන් මගේ පළමු පියවරයි. මෙයින් ප්‍රයෝජනයක් ලැබුවා නම්, ඔබට හැකි ආකාරයෙන් කිසිවෙකුට සහාය වන්න.</p>
+<p>May all beings be well. <span lang="si">සියලු සත්ත්වයෝ සුවපත් වෙත්වා!</span></p>
+</details>
 <script>
 const N=(t,s,p,d,sd,r,c)=>({t,s,p,d,sd,r,c});
 const D=N("Understanding Nibbana","නිර්වාණය අවබෝධය","Nibbānaṃ","Nine branches run in learning order: what Nibbana is, how it is described, the problem it answers, why rebirth continues, the other realities, the path, the moment of realization, the noble persons, and living in its peace. Click any node to read it and open what lies beneath.","ශාඛා නවයක් ඉගෙනීමේ පිළිවෙළට පිහිටා ඇත. ඕනෑම අංගයක් ක්ලික් කර කියවා, එහි උප අංග විවෘත කරන්න.","AM = Abhidharma Margaya, MK = scanned book",[
@@ -433,6 +451,8 @@ N("Summons of the Sangha","සඞ්ඝ පතිමානනය","Saṅghapatim
 N("Summons of the Teacher","සත්ථුපක්කෝසනය","Satthupakkosana","Resolving to rise at once if the Buddha wishes to meet one.","බුදුන් වහන්සේට හමුවීමට වුවමනා වුවහොත් නැඟිටීමට අධිෂ්ඨාන කිරීම.","AM 287"),
 N("Fixing the lifespan","අද්ධාන පරිච්ඡේදය","Addhānaparicchedo","Reflecting whether one will live through the period, since dying in it forces rising.","තමාගේ ආයුෂය ගැන සලකා බැලීම.","AM 287")])])
 ]);
+const MORE=[{"si": "නිර්වාණය යනු හේතුවකින් නූපන්, උපදින්නේවත් නැසෙන්නේවත් නැති, තණ්හාව සහමුලින් නිවී ගිය ශාන්ත ධර්මයකි. එය නැසී යාමක් නොව, ආර්යයන් විසින් අවබෝධ කරනු ලබන අමා සුවයකි.", "pi": "“Atthi, bhikkhave, ajātaṃ abhūtaṃ akataṃ asaṅkhataṃ.” “Nibbānaṃ paramaṃ sukhaṃ.”", "en": "Nibbana is spoken of in the suttas as the unborn, unbecome, unmade and unconditioned, the one thing that is not produced by causes. The Buddha calls it the highest happiness, and the Udāna says that without it there would be no escape from the born and made. The commentaries are careful that it is not annihilation: it is a real, deathless peace that is known by the noble ones, not a place or a being.", "r": "Udāna 8.1 to 8.3; Dhammapada 203, 204, 23; Visuddhimagga XVI; Milindapañha"}, {"si": "රහතුන් ජීවත්ව සිටියදී ලබන නිවන සඋපාදිසේස නිර්වාණ ධාතුවයි. පිරිනිවීමෙන් පසු කිසිවක් නූපදින නිවන අනුපාදිසේස නිර්වාණ ධාතුවයි. සුඤ්ඤත, අනිමිත්ත, අප්පණිහිත යන නම් තුන එක ම නිවන පැති තුනකින් දක්වයි.", "pi": "“Dve imā, bhikkhave, nibbānadhātuyo”: sa-upādisesā ca anupādisesā ca.", "en": "Itivuttaka 44 teaches two elements: Nibbana with the remainder of clinging, known while the arahant still lives with a body and its feelings, and without remainder, when the arahant's last life ends and nothing more arises. The three names (void, signless, desireless) describe the same Nibbana from three sides: empty of lust, hate and delusion, free of the marks of conditioned things, and free of longing.", "r": "Itivuttaka 44; Paṭisambhidāmagga; Visuddhimagga XXI"}, {"si": "චතුරාර්ය සත්‍ය නම් දුක, දුකේ හටගැනීම, දුකේ නිරෝධය, නිරෝධයට පමුණුවන මාර්ගය යි. දුක පිරිසිඳ දැන, තණ්හාව ප්‍රහාණය කර, නිරෝධය සාක්ෂාත් කර, මාර්ගය වැඩිය යුතු ය.", "pi": "“Idaṃ dukkhaṃ ariyasaccaṃ.”", "en": "In the first sermon the Buddha lays out suffering, its cause, its end and the path. Each truth has its own task: suffering is to be fully understood, craving abandoned, cessation realized and the path developed. Nibbana is the third truth, the end of craving, so every other branch of this tree serves it.", "r": "Saṃyutta Nikāya 56.11 (Dhammacakkappavattana Sutta); Visuddhimagga XVI"}, {"si": "අවිද්‍යාව නිසා සංස්කාර, සංස්කාර නිසා විඤ්ඤාණ ආදී වශයෙන් ජරා මරණය දක්වා පිළිවෙළින් හට ගනී. අවිද්‍යාව නිරුද්ධ වීමෙන් ඒ සියල්ල නිරුද්ධ වේ.", "pi": "“Avijjāpaccayā saṅkhārā.”", "en": "Ignorance conditions formations, and the chain runs through consciousness, name and form, the six bases, contact, feeling, craving, clinging, becoming, birth and ageing and death. It is read across three lives and in both directions: as it arises, and as it ceases when ignorance is removed. The 24 conditions of the Paṭṭhāna show how each link supports the next.", "r": "Saṃyutta Nikāya 12.1, 12.2; Dīgha Nikāya 15 (Mahānidāna Sutta); Visuddhimagga XVII; Paṭṭhāna"}, {"si": "පරමාර්ථ ධර්ම සතරකි: චිත්ත, චෛතසික, රූප, නිර්වාණ. පළමු තුන හේතුවෙන් හටගන්නා සංස්කෘත ධර්ම ය. නිර්වාණය පමණක් අසංස්කෘත ය.", "pi": "“Cittaṃ cetasikaṃ rūpaṃ nibbānamiti sabbathā.”", "en": "The Abhidhamma sorts all that truly exists into four ultimate realities: consciousness, mental factors, matter and Nibbana. The first three are conditioned and arise and pass away; Nibbana alone is unconditioned. It is neither mind nor matter, and it does not arise or pass away.", "r": "Abhidhammattha Saṅgaha I, VI, IX; Dhammasaṅgaṇī; Bodhi, A Comprehensive Manual of Abhidhamma"}, {"si": "මාර්ගය නම් ආර්ය අෂ්ටාංගික මාර්ගය යි; එය සීල, සමාධි, ප්‍රඥා වශයෙන් සංග්‍රහ වේ. විසුද්ධි සතක් හා විදර්ශනා ඥාන සොළසක් ඔස්සේ නිවනට පැමිණේ.", "pi": "“Ayameva ariyo aṭṭhaṅgiko maggo.”", "en": "The path is the Noble Eightfold Path, gathered in virtue, concentration and wisdom. The Visuddhimagga arranges the way as seven purifications ending in the sixteen insight knowledges, and the Rathavinīta Sutta compares them to a relay of chariots that carries the traveller stage by stage. Mindfulness of body, feeling, mind and phenomena is the practical ground.", "r": "Saṃyutta Nikāya 56.11; Majjhima Nikāya 10 and 24; Dīgha Nikāya 22; Visuddhimagga XVIII to XXI"}, {"si": "විදර්ශනාවේ අගදී මාර්ග වීථියෙහි පරිකර්ම, උපචාර, අනුලෝම, ගෝත්‍රභූ යන සිත් පසු, නිවන අරමුණු කොට මාර්ග චිත්තය උපදී. ඉක්බිති ඵල චිත්තය උපදී.", "pi": "Parikamma, upacāra, anuloma, gotrabhū, magga, phala.", "en": "At the peak of insight a single mind process runs: preparation, access, conformity, then change of lineage, where the mind first takes Nibbana as its object. The path consciousness follows and cuts defilements, and fruit consciousness follows it. The process takes a few mind moments, yet it changes the person for good.", "r": "Abhidhammattha Saṅgaha IV, IX; Visuddhimagga XXI, XXII"}, {"si": "ආර්ය පුද්ගලයෝ සතර දෙනෙකි: සෝවාන්, සකෘදාගාමී, අනාගාමී, අරහත්. සංයෝජන දසය ක්‍රමයෙන් ප්‍රහාණය වේ: සෝවාන්ට තුනකි, අනාගාමීට පහළ පහකි, රහතන්ට සියල්ලම ය.", "pi": "Sotāpanno, sakadāgāmī, anāgāmī, arahā.", "en": "There are four noble persons, each with a path moment and a fruit: the stream enterer, once returner, non returner and arahant. They are told apart by the fetters they have cut: three for the stream enterer, a weakening of lust and hate for the once returner, five lower ones for the non returner, and all ten for the arahant.", "r": "Puggalapaññatti; Saṃyutta Nikāya 55 (Sotāpatti Saṃyutta); Ratana Sutta (Sutta Nipāta 2.1)"}, {"si": "ආර්යයන්ට ඵල සමාපත්තියෙන් නිවන් සුව නැවත විඳිය හැකි ය. නිරෝධ සමාපත්තිය ලැබිය හැක්කේ අෂ්ට සමාපත්ති ලාභී අනාගාමීන්ට හා රහතුන්ට පමණි.", "pi": "Phalasamāpatti, nirodhasamāpatti. “Natthi santiparaṃ sukhaṃ.”", "en": "Noble ones can return to the peace they have known. Fruition attainment lets the fruit consciousness run on with Nibbana as its object. Cessation is described in the Cūḷavedalla Sutta as the stopping of bodily, verbal and mental activity, open only to non returners and arahants who hold the eight attainments.", "r": "Majjhima Nikāya 43, 44; Visuddhimagga XXIII"}];
+MORE.forEach((m,i)=>{D.c[i].m=m});
 const H=[205,25,345,150,265,45,320,175,95];
 const app=document.getElementById("app"),crumb=document.getElementById("crumb"),q=document.getElementById("q"),res=document.getElementById("res");
 let path=[0];
@@ -455,8 +475,9 @@ function render(d0){
   if(sel===undefined)break;
   const n=sibs[sel],h=hue(d,sel);
   app.append(el("div","vline"));
-  const det=el("div","det"+(an?" in":""));det.style.setProperty("--h",h);
+  const det=el("div","det"+(an?" in":""));det.style.setProperty("--h",h);det.dataset.d=d;
   det.append(el("div","ps",n.s+"  ·  "+n.p,"si"),el("p","",n.d,"en"),el("p","",n.sd,"si"));
+  if(n.m){const mb=el("div","more");mb.append(el("h3","","තව දුරටත් · Pali · Going deeper"),el("p","",n.m.si,"si"),el("p","pi",n.m.pi,"pi"),el("p","",n.m.en,"en"),el("div","r","Read more: "+n.m.r));det.append(mb)}
   if(n.r)det.append(el("div","r","Source: "+n.r));
   if(n.c)det.append(el("div","hint","Opens below: "+n.c.length+" sub items"));
   app.append(det);
@@ -464,14 +485,14 @@ function render(d0){
   app.append(el("div","vline"));sibs=n.c;d++;
  }
  path.forEach((x,k)=>{const n=nodeAt(path.slice(0,k+1));if(k)crumb.append(el("span","","›"));const b=el("button","",n.t);b.onclick=()=>{path=path.slice(0,k+1);render(k)};crumb.append(b)});
- if(d0!==undefined){const rows=app.querySelectorAll(".row");const r=rows[Math.min(d0,rows.length-1)];if(r)r.scrollIntoView({block:"start",behavior:"smooth"})}
+ if(d0!==undefined){const rows=app.querySelectorAll(".row");const t=app.querySelector('.det[data-d="'+d0+'"]')||rows[Math.min(d0,rows.length-1)];if(t)t.scrollIntoView({block:"start",behavior:"smooth"})}
 }
 const flat=[];
 (function w(n,p){flat.push({n,p});if(n.c)n.c.forEach((c,i)=>w(c,p.concat(i)))})(D,[0]);
 q.oninput=()=>{
  const s=q.value.trim().toLowerCase();res.textContent="";
  if(!s){res.hidden=true;return}
- const hits=flat.filter(x=>(x.n.t+" "+x.n.s+" "+x.n.p+" "+x.n.d+" "+x.n.sd).toLowerCase().includes(s)).slice(0,40);
+ const hits=flat.filter(x=>(x.n.t+" "+x.n.s+" "+x.n.p+" "+x.n.d+" "+x.n.sd+" "+(x.n.m?x.n.m.si+" "+x.n.m.pi+" "+x.n.m.en:"")).toLowerCase().includes(s)).slice(0,40);
  res.hidden=false;
  if(!hits.length){res.append(el("button","","No match"));return}
  hits.forEach(x=>{const b=el("button","",x.n.t+"  ·  "+x.n.s);b.append(el("small","",x.n.p));b.onclick=()=>{path=x.p;q.value="";res.hidden=true;render(x.p.length-1)};res.append(b)});
